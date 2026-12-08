@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan to Paperless</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Scan to Paperless</h1>
+      <span class="meter" id="connection"><i></i> Connecting</span>
+    </header>
+    <p class="notice" id="scanner-note" hidden>Photo mode · Set SCAN_CONSOLE_DEVICE to enable the scanner.</p>
+    <section aria-label="Scan controls">
+      <div class="options" role="group" aria-label="Scan settings">
+        <label class="option">
+          <input type="checkbox" id="duplex">
+          <span class="option-tile">
+            <svg class="option-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="6" width="13" height="15" rx="2"/><path d="M16 3H6a2 2 0 0 0-2 2v12m7-5h5m-5 4h5"/></svg>
+            <span>Both sides</span>
+            <span class="option-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+            </span>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="fine">
+          <span class="option-tile">
+            <svg class="option-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>600 dpi</span>
+            <span class="option-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+            </span>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="contrast">
+          <span class="option-tile">
+            <svg class="option-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none"/></svg>
+            <span>Text contrast</span>
+            <span class="option-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+            </span>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="auto">
+          <span class="option-tile">
+            <svg class="option-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3 10-10"/></svg>
+            <span>Auto-send bundles</span>
+            <span class="option-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="scan-grid" id="source">
+        <button class="big featured" data-mode="bundle" type="button" disabled>
+          <strong>Feeder + receipt</strong><small>Scans the feeder and the full glass</small>
+        </button>
+        <button class="big" data-mode="bundle-short" type="button" disabled>
+          <strong>Feeder + short receipts</strong><small>21 × 11 cm from the marked corner</small>
+        </button>
+        <button class="big" data-mode="ADF" type="button" disabled>
+          <strong>Feeder</strong><small>Loose sheets face up</small>
+        </button>
+        <button class="big" data-mode="short" type="button" disabled>
+          <strong>Short receipts</strong><small>21 × 11 cm from the marked corner</small>
+        </button>
+        <button class="big" data-mode="Flatbed" type="button" disabled>
+          <strong>Full glass</strong><small>Long receipt, two receipts, or full page</small>
+        </button>
+        <label class="big photo">
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" disabled>
+          <span><strong>Add photo</strong><small>Receipt or page</small></span>
+        </label>
+      </div>
+      <div id="continuation" class="scan-grid continuation" hidden>
+        <button id="scan" class="big featured" type="button" disabled>Scan backs</button>
+        <button id="cancel-pass" type="button">Discard front pass</button>
+      </div>
+      <p id="instruction" hidden></p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="draft" aria-labelledby="draft-heading">
+      <div class="draft-head">
+        <h2 id="draft-heading">Pages in this PDF</h2>
+        <button id="restore" class="quiet" type="button" hidden>Undo removal</button>
+      </div>
+      <p id="empty">Scan a page or add a photo.</p>
+      <ol id="pages"></ol>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span id="count">0 pages</span>
+      <button id="send" class="send" type="button" disabled>Send to Paperless</button>
+    </div>
+  </footer>
+  <dialog id="preview">
+    <div class="dialog-head">
+      <strong id="preview-title">Page preview</strong>
+      <div class="preview-actions">
+        <button id="rotate" type="button" hidden>Rotate 90°</button>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
+    </div>
+    <img id="preview-image" alt="">
+  </dialog>
+</body>
+</html>
